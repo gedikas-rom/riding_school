@@ -90,6 +90,8 @@ frappe.pages["slot-generator"].on_page_load = function(wrapper) {
                     render_input: true
                 });
                 week_input.refresh();
+                wrapper.week_input = week_input;
+                apply_route_week(wrapper);
 
                 function do_generate(week_start) {
                     frappe.call({
@@ -99,10 +101,17 @@ frappe.pages["slot-generator"].on_page_load = function(wrapper) {
                         freeze_message: "Slots werden generiert...",
                         callback: function(r) {
                             if (r.message && r.message.success) {
-                                frappe.msgprint({
+                                let done = frappe.msgprint({
                                     title: "Fertig",
                                     message: r.message.message,
-                                    indicator: "green"
+                                    indicator: "green",
+                                    primary_action: {
+                                        label: "Im Kalender ansehen",
+                                        action: function() {
+                                            done.hide();
+                                            frappe.set_route("List", "RS Lesson Slot", "Calendar");
+                                        }
+                                    }
                                 });
                             }
                         }
@@ -171,3 +180,16 @@ frappe.pages["slot-generator"].on_page_load = function(wrapper) {
         }
     });
 };
+
+// Beim erneuten Öffnen (z. B. aus dem Kalender) die übergebene Woche übernehmen
+frappe.pages["slot-generator"].on_page_show = function(wrapper) {
+    apply_route_week(wrapper);
+};
+
+function apply_route_week(wrapper) {
+    // week_start aus frappe.route_options (gesetzt vom Kalender-Button) einmalig übernehmen
+    let week_start = frappe.route_options && frappe.route_options.week_start;
+    if (!week_start || !wrapper.week_input) return;
+    frappe.route_options = null;
+    wrapper.week_input.set_value(week_start);
+}
