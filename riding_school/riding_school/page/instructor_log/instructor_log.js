@@ -39,14 +39,8 @@ frappe.pages["instructor-log"].on_page_load = function(wrapper) {
         render_input: true
     });
     instructor_field.refresh();
-
-    // Aktuellen Reitlehrer vorauswählen
-    frappe.db.get_value("RS Instructor", {"user": frappe.session.user}, "name")
-        .then(r => {
-            if (r.message && r.message.name) {
-                instructor_field.set_value(r.message.name);
-            }
-        });
+    wrapper.instructor_field = instructor_field;
+    wrapper.load_logs = load_logs;
 
     // Reitschüler Filter
     let rider_field = frappe.ui.form.make_control({
@@ -199,5 +193,28 @@ frappe.pages["instructor-log"].on_page_load = function(wrapper) {
     }
 
     $("#load-btn").on("click", load_logs);
-    load_logs();
+
+    // Reitlehrer aus dem Formular übernehmen, sonst den eigenen Reitlehrer vorauswählen
+    if (!apply_route_instructor(wrapper)) {
+        frappe.db.get_value("RS Instructor", {"user": frappe.session.user}, "name")
+            .then(r => {
+                if (r.message && r.message.name) {
+                    instructor_field.set_value(r.message.name).then(load_logs);
+                }
+            });
+    }
 };
+
+// Beim erneuten Öffnen (z. B. über den Button im Reitlehrer) den übergebenen Reitlehrer laden
+frappe.pages["instructor-log"].on_page_show = function(wrapper) {
+    apply_route_instructor(wrapper);
+};
+
+function apply_route_instructor(wrapper) {
+    // instructor aus frappe.route_options (gesetzt vom Button in RS Instructor) einmalig übernehmen
+    let instructor = frappe.route_options && frappe.route_options.instructor;
+    if (!instructor || !wrapper.instructor_field) return false;
+    frappe.route_options = null;
+    wrapper.instructor_field.set_value(instructor).then(wrapper.load_logs);
+    return true;
+}
