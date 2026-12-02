@@ -1,70 +1,90 @@
 {
-  "name": "RS Horse Note",
-  "doctype": "DocType",
-  "module": "Riding School",
-  "fields": [
-    {
-      "fieldname": "horse",
-      "fieldtype": "Link",
-      "label": "Pferd",
-      "options": "RS Horse",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "note_date",
-      "fieldtype": "Date",
-      "label": "Datum",
-      "reqd": 1,
-      "in_list_view": 1,
-      "default": "Today"
-    },
-    {
-      "fieldname": "note_time",
-      "fieldtype": "Time",
-      "label": "Uhrzeit"
-    },
-    {
-      "fieldname": "duration_minutes",
-      "fieldtype": "Int",
-      "label": "Dauer (Minuten)"
-    },
-    {
-      "fieldname": "category",
-      "fieldtype": "Select",
-      "label": "Kategorie",
-      "options": "Schmied\nTierarzt\nSonstiges",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "note",
-      "fieldtype": "Text",
-      "label": "Notiz",
-      "reqd": 1
-    }
-  ],
-  "permissions": [
-    {
-      "role": "System Manager",
-      "read": 1,
-      "write": 1,
-      "create": 1,
-      "delete": 1
-    },
-    {
-      "role": "Riding School Backoffice",
-      "read": 1,
-      "write": 1,
-      "create": 1
-    },
-    {
-      "role": "Riding School Instructor",
-      "read": 1,
-      "write": 1,
-      "create": 1
-    }
-  ],
-  "track_changes": 1,
-  "title_field": "category"
+ "actions": [],
+ "creation": "2026-12-02 13:26:41.213016",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "horse",
+  "note_date",
+  "note_time",
+  "duration_minutes",
+  "category",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "horse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Pferd",
+   "options": "RS Horse",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "note_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Datum",
+   "reqd": 1
+  },
+  {
+   "fieldname": "note_time",
+   "fieldtype": "Time",
+   "label": "Uhrzeit"
+  },
+  {
+   "fieldname": "duration_minutes",
+   "fieldtype": "Int",
+   "label": "Dauer (Minuten)"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Kategorie",
+   "options": "Schmied\nTierarzt\nSonstiges",
+   "reqd": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Text",
+   "label": "Notiz",
+   "reqd": 1
+  }
+ ],
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-02 13:26:41.455684",
+ "modified_by": "Administrator",
+ "module": "Riding School",
+ "name": "RS Horse Note",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Riding School Backoffice",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Riding School Instructor",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "category",
+ "track_changes": 1
 }

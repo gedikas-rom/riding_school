@@ -1,34 +1,47 @@
 {
-  "name": "RS Slot Participant",
-  "doctype": "DocType",
-  "module": "Riding School",
-  "istable": 1,
-  "fields": [
-    {
-      "fieldname": "rider",
-      "fieldtype": "Link",
-      "label": "Reitschüler",
-      "options": "RS Rider",
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "horse",
-      "fieldtype": "Link",
-      "label": "Pferd",
-      "options": "RS Horse",
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "confirmed",
-      "fieldtype": "Check",
-      "label": "Bestätigt",
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "logbook_entry",
-      "fieldtype": "Text",
-      "label": "Logbucheintrag"
-    }
-  ],
-  "permissions": []
+ "actions": [],
+ "creation": "2026-12-02 13:26:41.483624",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "rider",
+  "horse",
+  "confirmed"
+ ],
+ "fields": [
+  {
+   "fieldname": "rider",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Reitsch\u00fcler",
+   "options": "RS Rider"
+  },
+  {
+   "fieldname": "horse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Pferd",
+   "options": "RS Horse"
+  },
+  {
+   "default": "0",
+   "fieldname": "confirmed",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Best\u00e4tigt"
+  }
+ ],
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-02 13:26:41.530704",
+ "modified_by": "Administrator",
+ "module": "Riding School",
+ "name": "RS Slot Participant",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }
