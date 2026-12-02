@@ -1,0 +1,66 @@
+# German translations for Riding School.
+# Copyright (C) 2026 Svan GmbH
+# This file is distributed under the same license as the Riding School project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Riding School VERSION\n"
+"Report-Msgid-Bugs-To: ronny.olm@svan.gmbh\n"
+"POT-Creation-Date: 2026-12-02 12:57+0000\n"
+"PO-Revision-Date: 2026-12-02 12:57+0000\n"
+"Last-Translator: ronny.olm@svan.gmbh\n"
+"Language: de\n"
+"Language-Team: ronny.olm@svan.gmbh\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+
+# DocType-Namen (Listen-/Formulartitel, "… hinzufügen", Links)
+msgid "RS Booking"
+msgstr "Buchung"
+
+msgid "RS Facility"
+msgstr "Reitplatz"
+
+msgid "RS Horse"
+msgstr "Pferd"
+
+msgid "RS Horse Note"
+msgstr "Pferdenotiz"
+
+msgid "RS Instructor"
+msgstr "Reitlehrer"
+
+msgid "RS Instructor Availability"
+msgstr "Verfügbarkeit"
+
+msgid "RS Instructor Qualification"
+msgstr "Reitlehrer-Qualifikation"
+
+msgid "RS Lesson Slot"
+msgstr "Zeitslot"
+
+msgid "RS Qualification"
+msgstr "Qualifikation"
+
+msgid "RS Rider"
+msgstr "Reitschüler"
+
+msgid "RS Rider Log"
+msgstr "Reitschüler-Logbuch"
+
+msgid "RS Settings"
+msgstr "Reitschul-Einstellungen"
+
+msgid "RS Slot Config"
+msgstr "Slot-Konfiguration"
+
+msgid "RS Slot Participant"
+msgstr "Teilnehmer"
+
+msgid "RS Time Card"
+msgstr "Zeitkarte"
