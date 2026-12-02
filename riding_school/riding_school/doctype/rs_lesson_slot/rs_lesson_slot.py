@@ -1,10 +1,20 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.model.naming import make_autoname
+from frappe.utils import get_time, getdate
 from datetime import datetime, timedelta
 
 
+def slot_name_series(slot_date, start_time):
+    """Nummernkreis eines Zeitslots: ZS-JJJJMMTT-HHMM-NN (NN zählt parallele Slots gleicher Startzeit)."""
+    return f"ZS-{getdate(slot_date):%Y%m%d}-{get_time(start_time):%H%M}-.##"
+
+
 class RSLessonSlot(Document):
+
+    def autoname(self):
+        self.name = make_autoname(slot_name_series(self.slot_date, self.start_time), doc=self)
 
     def validate(self):
         self.validate_participants()
