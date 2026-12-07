@@ -1,18 +1,78 @@
 {
-  "name": "RS Facility",
-  "doctype": "DocType",
-  "module": "Riding School",
-  "autoname": "RS-FAC-.####",
-  "fields": [
-    {"fieldname": "facility_name", "fieldtype": "Data", "label": "Name", "reqd": 1, "in_list_view": 1},
-    {"fieldname": "facility_type", "fieldtype": "Select", "label": "Typ", "options": "\nHalle\nAußenplatz\nRoundpen", "in_list_view": 1},
-    {"fieldname": "capacity", "fieldtype": "Int", "label": "Kapazität (Pferde)", "default": "1"},
-    {"fieldname": "discipline", "fieldtype": "Select", "label": "Disziplin", "options": "\nDressur\nSpringen\nBodenarbeit\nAllgemein"}
-  ],
-  "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
-    {"role": "Riding School Backoffice", "read": 1, "write": 1, "create": 1, "delete": 1},
-    {"role": "Riding School Instructor", "read": 1},
-    {"role": "Riding School Rider", "read": 1}
-  ]
+ "actions": [],
+ "autoname": "RS-FAC-.####",
+ "creation": "2026-12-02 13:26:42.066951",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "facility_name",
+  "facility_type",
+  "capacity",
+  "discipline"
+ ],
+ "fields": [
+  {
+   "fieldname": "facility_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "facility_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Typ",
+   "options": "\nHalle\nAu\u00dfenplatz\nRoundpen"
+  },
+  {
+   "default": "1",
+   "fieldname": "capacity",
+   "fieldtype": "Int",
+   "label": "Kapazit\u00e4t (Pferde)"
+  },
+  {
+   "fieldname": "discipline",
+   "fieldtype": "Select",
+   "label": "Disziplin",
+   "options": "\nDressur\nSpringen\nBodenarbeit\nAllgemein"
+  }
+ ],
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-02 14:10:15.604316",
+ "modified_by": "Administrator",
+ "module": "Riding School",
+ "name": "RS Facility",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "Riding School Backoffice",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Riding School Instructor"
+  },
+  {
+   "read": 1,
+   "role": "Riding School Rider"
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "facility_name"
 }

@@ -132,7 +132,7 @@ def generate_slots_for_week(week_start_date):
                         "end_time": end.time(),
                         "instructor": instructor.name,
                         "status": "Open",
-                        "slot_type": "Individual"
+                        "slot_type": "Einzelstunde"
                     })
                     slot.insert(ignore_permissions=True)
                     slots_created += 1

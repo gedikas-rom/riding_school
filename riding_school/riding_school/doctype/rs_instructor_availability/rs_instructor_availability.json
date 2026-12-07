@@ -1,31 +1,48 @@
 {
-  "name": "RS Instructor Availability",
-  "doctype": "DocType",
-  "module": "Riding School",
-  "istable": 1,
-  "fields": [
-    {
-      "fieldname": "weekday",
-      "fieldtype": "Select",
-      "label": "Wochentag",
-      "options": "Montag\nDienstag\nMittwoch\nDonnerstag\nFreitag\nSamstag\nSonntag",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "from_time",
-      "fieldtype": "Time",
-      "label": "Von",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "to_time",
-      "fieldtype": "Time",
-      "label": "Bis",
-      "reqd": 1,
-      "in_list_view": 1
-    }
-  ],
-  "permissions": []
+ "actions": [],
+ "creation": "2026-12-02 13:26:42.260556",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "weekday",
+  "from_time",
+  "to_time"
+ ],
+ "fields": [
+  {
+   "fieldname": "weekday",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Wochentag",
+   "options": "Montag\nDienstag\nMittwoch\nDonnerstag\nFreitag\nSamstag\nSonntag",
+   "reqd": 1
+  },
+  {
+   "fieldname": "from_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Von",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Bis",
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-02 13:26:42.307505",
+ "modified_by": "Administrator",
+ "module": "Riding School",
+ "name": "RS Instructor Availability",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

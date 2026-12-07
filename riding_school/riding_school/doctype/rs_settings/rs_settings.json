@@ -1,49 +1,77 @@
 {
-  "name": "RS Settings",
-  "doctype": "DocType",
-  "module": "Riding School",
-  "issingle": 1,
-  "fields": [
-    {
-      "fieldname": "sb_cancellation",
-      "fieldtype": "Section Break",
-      "label": "Stornierung"
-    },
-    {
-      "fieldname": "cancellation_hours",
-      "fieldtype": "Int",
-      "label": "Stornierungsfrist (Stunden)",
-      "default": "24",
-      "description": "Wie viele Stunden vor der Stunde kann kostenlos storniert werden"
-    },
-    {
-      "fieldname": "late_cancellation_fee",
-      "fieldtype": "Select",
-      "label": "Verhalten bei später Stornierung",
-      "options": "Stunde wird berechnet\nZeitkarte wird abgebucht\nKeine Konsequenz",
-      "default": "Stunde wird berechnet"
-    },
-    {
-      "fieldname": "sb_booking",
-      "fieldtype": "Section Break",
-      "label": "Buchung"
-    },
-    {
-      "fieldname": "max_advance_booking_days",
-      "fieldtype": "Int",
-      "label": "Max. Vorauszeitraum (Tage)",
-      "default": "30",
-      "description": "Wie weit im Voraus kann gebucht werden"
-    },
-    {
-      "fieldname": "max_bookings_per_week",
-      "fieldtype": "Int",
-      "label": "Max. Buchungen pro Woche pro Reitschüler",
-      "default": "3"
-    }
-  ],
-  "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1},
-    {"role": "Riding School Backoffice", "read": 1, "write": 1}
-  ]
+ "actions": [],
+ "creation": "2026-12-02 13:26:41.647533",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_cancellation",
+  "cancellation_hours",
+  "late_cancellation_fee",
+  "sb_booking",
+  "max_advance_booking_days",
+  "max_bookings_per_week"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_cancellation",
+   "fieldtype": "Section Break",
+   "label": "Stornierung"
+  },
+  {
+   "default": "24",
+   "description": "Wie viele Stunden vor der Stunde kann kostenlos storniert werden",
+   "fieldname": "cancellation_hours",
+   "fieldtype": "Int",
+   "label": "Stornierungsfrist (Stunden)"
+  },
+  {
+   "default": "Stunde wird berechnet",
+   "fieldname": "late_cancellation_fee",
+   "fieldtype": "Select",
+   "label": "Verhalten bei sp\u00e4ter Stornierung",
+   "options": "Stunde wird berechnet\nZeitkarte wird abgebucht\nKeine Konsequenz"
+  },
+  {
+   "fieldname": "sb_booking",
+   "fieldtype": "Section Break",
+   "label": "Buchung"
+  },
+  {
+   "default": "30",
+   "description": "Wie weit im Voraus kann gebucht werden",
+   "fieldname": "max_advance_booking_days",
+   "fieldtype": "Int",
+   "label": "Max. Vorauszeitraum (Tage)"
+  },
+  {
+   "default": "3",
+   "fieldname": "max_bookings_per_week",
+   "fieldtype": "Int",
+   "label": "Max. Buchungen pro Woche pro Reitsch\u00fcler"
+  }
+ ],
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-02 13:26:41.684578",
+ "modified_by": "Administrator",
+ "module": "Riding School",
+ "name": "RS Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Riding School Backoffice",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

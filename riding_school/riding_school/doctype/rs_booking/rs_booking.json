@@ -1,77 +1,108 @@
 {
-  "name": "RS Booking",
-  "doctype": "DocType",
-  "module": "Riding School",
-  "fields": [
-    {
-      "fieldname": "rider",
-      "fieldtype": "Link",
-      "label": "Reitschüler",
-      "options": "RS Rider",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "lesson_slot",
-      "fieldtype": "Link",
-      "label": "Zeitslot",
-      "options": "RS Lesson Slot",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "status",
-      "fieldtype": "Select",
-      "label": "Status",
-      "options": "Reserved\nConfirmed\nCancelled\nCompleted",
-      "default": "Reserved",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "sb_billing",
-      "fieldtype": "Section Break",
-      "label": "Abrechnung"
-    },
-    {
-      "fieldname": "billing_type",
-      "fieldtype": "Select",
-      "label": "Abrechnungsart",
-      "options": "Single\nTime Card",
-      "default": "Single"
-    },
-    {
-      "fieldname": "time_card",
-      "fieldtype": "Link",
-      "label": "Zeitkarte",
-      "options": "RS Time Card",
-      "depends_on": "eval:doc.billing_type=='Time Card'"
-    },
-    {
-      "fieldname": "invoice",
-      "fieldtype": "Link",
-      "label": "Rechnung",
-      "options": "Sales Invoice",
-      "read_only": 1
-    }
-  ],
-  "permissions": [
-    {
-      "role": "System Manager",
-      "read": 1, "write": 1, "create": 1, "delete": 1
-    },
-    {
-      "role": "Riding School Backoffice",
-      "read": 1, "write": 1, "create": 1, "delete": 1
-    },
-    {
-      "role": "Riding School Instructor",
-      "read": 1
-    },
-    {
-      "role": "Riding School Rider",
-      "read": 1, "write": 1, "create": 1
-    }
-  ],
-  "track_changes": 1
+ "actions": [],
+ "autoname": "BU-.FY.-.#####",
+ "creation": "2026-12-02 13:26:41.813037",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "rider",
+  "lesson_slot",
+  "status",
+  "sb_billing",
+  "billing_type",
+  "time_card",
+  "invoice"
+ ],
+ "fields": [
+  {
+   "fieldname": "rider",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Reitsch\u00fcler",
+   "options": "RS Rider",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lesson_slot",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Zeitslot",
+   "options": "RS Lesson Slot",
+   "reqd": 1
+  },
+  {
+   "default": "Reserved",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Reserved\nConfirmed\nCancelled\nCompleted",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_billing",
+   "fieldtype": "Section Break",
+   "label": "Abrechnung"
+  },
+  {
+   "default": "Single",
+   "fieldname": "billing_type",
+   "fieldtype": "Select",
+   "label": "Abrechnungsart",
+   "options": "Single\nTime Card"
+  },
+  {
+   "depends_on": "eval:doc.billing_type=='Time Card'",
+   "fieldname": "time_card",
+   "fieldtype": "Link",
+   "label": "Zeitkarte",
+   "options": "RS Time Card"
+  },
+  {
+   "fieldname": "invoice",
+   "fieldtype": "Link",
+   "label": "Rechnung",
+   "options": "Sales Invoice",
+   "read_only": 1
+  }
+ ],
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-02 14:08:49.820799",
+ "modified_by": "Administrator",
+ "module": "Riding School",
+ "name": "RS Booking",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "Riding School Backoffice",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Riding School Instructor"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Riding School Rider",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }
