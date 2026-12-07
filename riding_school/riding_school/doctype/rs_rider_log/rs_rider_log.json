@@ -1,21 +1,96 @@
 {
-  "name": "RS Rider Log",
-  "doctype": "DocType",
-  "module": "Riding School",
-  "fields": [
-    {"fieldname": "rider", "fieldtype": "Link", "label": "Reitschüler", "options": "RS Rider", "reqd": 1, "in_list_view": 1},
-    {"fieldname": "lesson_slot", "fieldtype": "Link", "label": "Zeitslot", "options": "RS Lesson Slot", "reqd": 1},
-    {"fieldname": "log_date", "fieldtype": "Date", "label": "Datum", "reqd": 1, "in_list_view": 1},
-    {"fieldname": "sb_ratings", "fieldtype": "Section Break", "label": "Bewertungen"},
-    {"fieldname": "lesson_rating", "fieldtype": "Rating", "label": "Stundenbewertung"},
-    {"fieldname": "instructor_rating", "fieldtype": "Rating", "label": "Reitlehrer Bewertung"},
-    {"fieldname": "sb_comment", "fieldtype": "Section Break", "label": "Tagebuch"},
-    {"fieldname": "rider_comment", "fieldtype": "Text Editor", "label": "Mein Kommentar"}
-  ],
-  "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
-    {"role": "Riding School Backoffice", "read": 1},
-    {"role": "Riding School Rider", "read": 1, "write": 1, "create": 1}
-  ],
-  "track_changes": 1
+ "actions": [],
+ "creation": "2026-12-02 13:26:41.562766",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "rider",
+  "lesson_slot",
+  "log_date",
+  "sb_ratings",
+  "lesson_rating",
+  "instructor_rating",
+  "sb_comment",
+  "rider_comment"
+ ],
+ "fields": [
+  {
+   "fieldname": "rider",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Reitsch\u00fcler",
+   "options": "RS Rider",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lesson_slot",
+   "fieldtype": "Link",
+   "label": "Zeitslot",
+   "options": "RS Lesson Slot",
+   "reqd": 1
+  },
+  {
+   "fieldname": "log_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Datum",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_ratings",
+   "fieldtype": "Section Break",
+   "label": "Bewertungen"
+  },
+  {
+   "fieldname": "lesson_rating",
+   "fieldtype": "Rating",
+   "label": "Stundenbewertung"
+  },
+  {
+   "fieldname": "instructor_rating",
+   "fieldtype": "Rating",
+   "label": "Reitlehrer Bewertung"
+  },
+  {
+   "fieldname": "sb_comment",
+   "fieldtype": "Section Break",
+   "label": "Tagebuch"
+  },
+  {
+   "fieldname": "rider_comment",
+   "fieldtype": "Text Editor",
+   "label": "Mein Kommentar"
+  }
+ ],
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-02 13:26:41.623569",
+ "modified_by": "Administrator",
+ "module": "Riding School",
+ "name": "RS Rider Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Riding School Backoffice"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Riding School Rider",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }

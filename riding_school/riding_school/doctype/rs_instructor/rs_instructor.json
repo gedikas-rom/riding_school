@@ -1,83 +1,105 @@
 {
-  "name": "RS Instructor",
-  "doctype": "DocType",
-  "module": "Riding School",
-  "autoname": "RS-INST-.####",
-  "allow_rename": 1,
-  "fields": [
-    {
-      "fieldname": "full_name",
-      "fieldtype": "Data",
-      "label": "Name",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "user",
-      "fieldtype": "Link",
-      "label": "Benutzer",
-      "options": "User",
-      "reqd": 1
-    },
-    {
-      "fieldname": "qualifications",
-      "fieldtype": "Table",
-      "label": "Qualifikationen",
-      "options": "RS Instructor Qualification"
-    },
-    {
-      "fieldname": "qualification_summary",
-      "fieldtype": "Small Text",
-      "label": "Qualifikationen (Übersicht)",
-      "read_only": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "sb_availability",
-      "fieldtype": "Section Break",
-      "label": "Verfügbarkeit"
-    },
-    {
-      "fieldname": "availability",
-      "fieldtype": "Table",
-      "label": "Verfügbare Zeiten",
-      "options": "RS Instructor Availability"
-    },
-    {
-      "fieldname": "max_hours_per_day",
-      "fieldtype": "Float",
-      "label": "Max. Stunden pro Tag",
-      "default": "6"
-    },
-    {
-      "fieldname": "preferred_block_size",
-      "fieldtype": "Select",
-      "label": "Bevorzugte Blockgröße",
-      "options": "1 Stunde\n2 Stunden\n3 Stunden\n4 Stunden\n5 Stunden"
-    }
-  ],
-  "permissions": [
-    {
-      "role": "System Manager",
-      "read": 1,
-      "write": 1,
-      "create": 1,
-      "delete": 1
-    },
-    {
-      "role": "Riding School Backoffice",
-      "read": 1,
-      "write": 1,
-      "create": 1,
-      "delete": 1
-    },
-    {
-      "role": "Riding School Instructor",
-      "read": 1,
-      "write": 1
-    }
-  ],
-  "track_changes": 1,
-  "title_field": "full_name",
-  "show_title_field_in_link": 1
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "RS-INST-.####",
+ "creation": "2026-12-02 13:26:42.340493",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "full_name",
+  "user",
+  "qualifications",
+  "qualification_summary",
+  "sb_availability",
+  "availability",
+  "max_hours_per_day",
+  "preferred_block_size"
+ ],
+ "fields": [
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Benutzer",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "qualifications",
+   "fieldtype": "Table",
+   "label": "Qualifikationen",
+   "options": "RS Instructor Qualification"
+  },
+  {
+   "fieldname": "qualification_summary",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Qualifikationen (\u00dcbersicht)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_availability",
+   "fieldtype": "Section Break",
+   "label": "Verf\u00fcgbarkeit"
+  },
+  {
+   "fieldname": "availability",
+   "fieldtype": "Table",
+   "label": "Verf\u00fcgbare Zeiten",
+   "options": "RS Instructor Availability"
+  },
+  {
+   "default": "6",
+   "fieldname": "max_hours_per_day",
+   "fieldtype": "Float",
+   "label": "Max. Stunden pro Tag"
+  },
+  {
+   "fieldname": "preferred_block_size",
+   "fieldtype": "Select",
+   "label": "Bevorzugte Blockgr\u00f6\u00dfe",
+   "options": "1 Stunde\n2 Stunden\n3 Stunden\n4 Stunden\n5 Stunden"
+  }
+ ],
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-02 13:26:42.398967",
+ "modified_by": "Administrator",
+ "module": "Riding School",
+ "name": "RS Instructor",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "Riding School Backoffice",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Riding School Instructor",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "full_name",
+ "track_changes": 1
 }

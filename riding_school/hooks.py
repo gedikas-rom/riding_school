@@ -14,9 +14,9 @@ add_to_apps_screen = [
     }
 ]
 
-fixtures = [
-    {"dt": "DocType", "filters": [["module", "=", "Riding School"]]}
-]
+# DocTypes liegen als JSON unter riding_school/riding_school/doctype (frappe 16 erlaubt sie nicht als Fixture).
+# Hier nur Customizing wie Custom Field, Property Setter, Workflow eintragen.
+fixtures = []
 
 app_include_js = []
 app_include_css = []

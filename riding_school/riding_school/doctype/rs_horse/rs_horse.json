@@ -1,118 +1,146 @@
 {
-  "name": "RS Horse",
-  "doctype": "DocType",
-  "module": "Riding School",
-  "autoname": "RS-HORSE-.####",
-  "fields": [
-    {
-      "fieldname": "horse_name",
-      "fieldtype": "Data",
-      "label": "Name",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "status",
-      "fieldtype": "Select",
-      "label": "Status",
-      "options": "Active\nSick\nVacation",
-      "default": "Active",
-      "in_list_view": 1,
-      "reqd": 1
-    },
-    {
-      "fieldname": "sb_skills",
-      "fieldtype": "Section Break",
-      "label": "Fähigkeiten & Einschränkungen"
-    },
-    {
-      "fieldname": "skill_level_min",
-      "fieldtype": "Select",
-      "label": "Skill Level Minimum",
-      "options": "\nBeginner\nIntermediate\nAdvanced\nCompetition",
-      "reqd": 1
-    },
-    {
-      "fieldname": "skill_level_max",
-      "fieldtype": "Select",
-      "label": "Skill Level Maximum",
-      "options": "\nBeginner\nIntermediate\nAdvanced\nCompetition",
-      "reqd": 1
-    },
-    {
-      "fieldname": "cb_skills",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "specialties",
-      "fieldtype": "Select",
-      "label": "Spezialität",
-      "options": "\nDressur\nSpringen\nBodenarbeit\nAnfänger\nTherapie"
-    },
-    {
-      "fieldname": "health_notes",
-      "fieldtype": "Text Editor",
-      "label": "Gesundheitliche Einschränkungen"
-    },
-    {
-      "fieldname": "sb_capacity",
-      "fieldtype": "Section Break",
-      "label": "Kapazität & Zeiten"
-    },
-    {
-      "fieldname": "max_weight_kg",
-      "fieldtype": "Int",
-      "label": "Max. Gewicht (kg)",
-      "reqd": 1
-    },
-    {
-      "fieldname": "max_hours_per_day",
-      "fieldtype": "Float",
-      "label": "Max. Stunden pro Tag",
-      "default": "3"
-    },
-    {
-      "fieldname": "cb_capacity",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "max_hours_per_week",
-      "fieldtype": "Float",
-      "label": "Max. Stunden pro Woche",
-      "default": "15"
-    },
-    {
-      "fieldname": "rest_minutes",
-      "fieldtype": "Int",
-      "label": "Pause nach Einsatz (Minuten)",
-      "default": "30"
-    }
-  ],
-  "permissions": [
-    {
-      "role": "System Manager",
-      "read": 1,
-      "write": 1,
-      "create": 1,
-      "delete": 1
-    },
-    {
-      "role": "Riding School Backoffice",
-      "read": 1,
-      "write": 1,
-      "create": 1,
-      "delete": 1
-    },
-    {
-      "role": "Riding School Instructor",
-      "read": 1
-    },
-    {
-      "role": "Riding School Rider",
-      "read": 1
-    }
-  ],
-  "track_changes": 1,
-  "title_field": "horse_name",
-  "show_title_field_in_link": 1
+ "actions": [],
+ "autoname": "RS-HORSE-.####",
+ "creation": "2026-12-02 13:26:42.435345",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "horse_name",
+  "status",
+  "sb_skills",
+  "skill_level_min",
+  "skill_level_max",
+  "cb_skills",
+  "specialties",
+  "health_notes",
+  "sb_capacity",
+  "max_weight_kg",
+  "max_hours_per_day",
+  "cb_capacity",
+  "max_hours_per_week",
+  "rest_minutes"
+ ],
+ "fields": [
+  {
+   "fieldname": "horse_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\nSick\nVacation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_skills",
+   "fieldtype": "Section Break",
+   "label": "F\u00e4higkeiten & Einschr\u00e4nkungen"
+  },
+  {
+   "fieldname": "skill_level_min",
+   "fieldtype": "Select",
+   "label": "Skill Level Minimum",
+   "options": "\nBeginner\nIntermediate\nAdvanced\nCompetition",
+   "reqd": 1
+  },
+  {
+   "fieldname": "skill_level_max",
+   "fieldtype": "Select",
+   "label": "Skill Level Maximum",
+   "options": "\nBeginner\nIntermediate\nAdvanced\nCompetition",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_skills",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "specialties",
+   "fieldtype": "Select",
+   "label": "Spezialit\u00e4t",
+   "options": "\nDressur\nSpringen\nBodenarbeit\nAnf\u00e4nger\nTherapie"
+  },
+  {
+   "fieldname": "health_notes",
+   "fieldtype": "Text Editor",
+   "label": "Gesundheitliche Einschr\u00e4nkungen"
+  },
+  {
+   "fieldname": "sb_capacity",
+   "fieldtype": "Section Break",
+   "label": "Kapazit\u00e4t & Zeiten"
+  },
+  {
+   "fieldname": "max_weight_kg",
+   "fieldtype": "Int",
+   "label": "Max. Gewicht (kg)",
+   "reqd": 1
+  },
+  {
+   "default": "3",
+   "fieldname": "max_hours_per_day",
+   "fieldtype": "Float",
+   "label": "Max. Stunden pro Tag"
+  },
+  {
+   "fieldname": "cb_capacity",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "15",
+   "fieldname": "max_hours_per_week",
+   "fieldtype": "Float",
+   "label": "Max. Stunden pro Woche"
+  },
+  {
+   "default": "30",
+   "fieldname": "rest_minutes",
+   "fieldtype": "Int",
+   "label": "Pause nach Einsatz (Minuten)"
+  }
+ ],
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-02 13:26:42.504337",
+ "modified_by": "Administrator",
+ "module": "Riding School",
+ "name": "RS Horse",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "Riding School Backoffice",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Riding School Instructor"
+  },
+  {
+   "read": 1,
+   "role": "Riding School Rider"
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "horse_name",
+ "track_changes": 1
 }
