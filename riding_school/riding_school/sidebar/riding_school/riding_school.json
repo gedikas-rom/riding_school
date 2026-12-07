@@ -1,4 +1,5 @@
 {
+ "app": "riding_school",
  "creation": "2026-10-15 17:31:30.804070",
  "docstatus": 0,
  "doctype": "Sidebar",
@@ -26,7 +27,7 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "paw-print",
+   "icon": "chess-knight",
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
@@ -135,7 +136,7 @@
   }
  ],
  "merged_from": "[\"Riding School\"]",
- "modified": "2026-12-02 13:25:06.425009",
+ "modified": "2026-12-07 16:46:36.353297",
  "modified_by": "Administrator",
  "module": "Riding School",
  "name": "Riding School",

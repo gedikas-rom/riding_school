@@ -20,5 +20,7 @@ fixtures = []
 
 app_include_js = []
 app_include_css = []
+# Eigene Icons (z. B. chess-knight), die Frappes Lucide-Satz noch nicht enthält
+app_include_icons = ["/assets/riding_school/icons/icons.svg"]
 
 modules_to_load = ["Riding School"]
