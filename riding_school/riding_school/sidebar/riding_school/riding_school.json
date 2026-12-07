@@ -3,7 +3,7 @@
  "creation": "2026-10-15 17:31:30.804070",
  "docstatus": 0,
  "doctype": "Sidebar",
- "header_icon": "paw-print",
+ "header_icon": "riding-school",
  "idx": 0,
  "items": [
   {
@@ -136,7 +136,7 @@
   }
  ],
  "merged_from": "[\"Riding School\"]",
- "modified": "2026-12-07 16:46:36.353297",
+ "modified": "2026-12-07 16:48:41.543479",
  "modified_by": "Administrator",
  "module": "Riding School",
  "name": "Riding School",
