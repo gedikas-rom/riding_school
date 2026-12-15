@@ -6,6 +6,10 @@
  "field_order": [
   "slot_duration",
   "break_duration",
+  "sb_board",
+  "day_start",
+  "cb_board",
+  "day_end",
   "sb_days",
   "monday",
   "tuesday",
@@ -32,6 +36,29 @@
    "in_list_view": 1,
    "label": "Pause zwischen Slots (Minuten)",
    "options": "0\n5\n10\n15\n30",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_board",
+   "fieldtype": "Section Break",
+   "label": "Plantafel"
+  },
+  {
+   "default": "08:00:00",
+   "fieldname": "day_start",
+   "fieldtype": "Time",
+   "label": "Tafel ab",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_board",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "21:00:00",
+   "fieldname": "day_end",
+   "fieldtype": "Time",
+   "label": "Tafel bis",
    "reqd": 1
   },
   {
@@ -85,7 +112,7 @@
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-02 13:26:42.714831",
+ "modified": "2026-12-15 21:39:57.066163",
  "modified_by": "Administrator",
  "module": "Riding School",
  "name": "RS Slot Config",

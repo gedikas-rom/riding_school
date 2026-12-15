@@ -8,6 +8,7 @@
  "field_order": [
   "full_name",
   "user",
+  "color",
   "qualifications",
   "qualification_summary",
   "sb_availability",
@@ -29,6 +30,12 @@
    "label": "Benutzer",
    "options": "User",
    "reqd": 1
+  },
+  {
+   "description": "Farbe der Stunden dieses Reitlehrers auf der Plantafel",
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "label": "Farbe (Plantafel)"
   },
   {
    "fieldname": "qualifications",
@@ -69,7 +76,7 @@
  ],
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-02 13:26:42.398967",
+ "modified": "2026-12-15 21:39:57.066163",
  "modified_by": "Administrator",
  "module": "Riding School",
  "name": "RS Instructor",

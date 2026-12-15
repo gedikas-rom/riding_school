@@ -139,11 +139,14 @@ class RSLessonSlot(Document):
             self.start_time, self.end_time
         ))[0][0]
 
-        if overlapping >= (facility.capacity or 1):
-            frappe.throw(
+        # Nur Hinweis: die Platzbelegung blockiert nicht (anders als Reitlehrer und Pferd)
+        if overlapping >= (facility.capacity or 1) and not self.flags.quiet_facility:
+            frappe.msgprint(
                 _("Reitplatz {0} ist zu dieser Zeit bereits ausgelastet.").format(
                     facility.facility_name
-                )
+                ),
+                indicator="orange",
+                alert=True,
             )
 
     @frappe.whitelist()
