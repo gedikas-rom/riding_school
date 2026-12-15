@@ -11,6 +11,14 @@ const STATUS_LABELS = {
 	Booked: "Gebucht",
 	Completed: "Abgeschlossen",
 };
+// Status: Symbol auf dem Kärtchen und Erklärung in der Legende
+const STATUS_INFO = {
+	Open: ["circle-dashed", "noch nicht eingeplant"],
+	Planned: ["clock", "eingeplant, für Reitschüler noch nicht sichtbar"],
+	Released: ["globe", "freigegeben, Reitschüler können buchen"],
+	Booked: ["check", "ausgebucht"],
+	Completed: ["check-check", "stattgefunden"],
+};
 const TYPE_ICONS = { Einzelstunde: "user", Gruppenstunde: "users", Event: "star" };
 const SKILL_LEVELS = ["", "Beginner", "Intermediate", "Advanced", "Competition"];
 const SKILL_LABELS = { Beginner: "Anfänger", Intermediate: "Fortgeschritten", Advanced: "Erfahren", Competition: "Turnier" };
@@ -82,10 +90,23 @@ class PlanBoard {
 					<aside class="pt-side"></aside>
 				</div>
 				<div class="pt-legend">
-					${Object.entries(STATUS_LABELS)
-						.map(([s, l]) => `<span class="pt-legend-item"><span class="pt-legend-swatch pt-status-${s}"></span>${l}</span>`)
-						.join("")}
-					<span class="pt-legend-hint">Ziehen = verschieben · Strg/Alt beim Loslassen = kopieren · rechter Rand = Dauer · Doppelklick auf freie Fläche = neue Stunde</span>
+					<div class="pt-legend-row">
+						<span class="pt-legend-title">Farbe</span>
+						<span class="pt-legend-item">= Reitlehrer</span>
+						<span class="pt-legend-title">Symbol oben rechts</span>
+						${Object.entries(STATUS_INFO)
+							.map(
+								([s, [icon, text]]) => `<span class="pt-legend-item" title="${text}">
+									<span class="pt-legend-icon">${frappe.utils.icon(icon, "sm")}</span>
+									<b>${STATUS_LABELS[s]}</b><span class="pt-legend-text">${text}</span></span>`
+							)
+							.join("")}
+					</div>
+					<div class="pt-legend-row pt-legend-hint">
+						<span class="pt-legend-title">Bedienung</span>
+						Stunde ziehen = verschieben · mit Strg/Alt loslassen = kopieren · rechten Rand ziehen = Dauer ·
+						Doppelklick auf freie Fläche = neue Stunde · Klick auf Stunde = Details
+					</div>
 				</div>
 			</div>
 		`).appendTo(this.page.body);
@@ -402,8 +423,8 @@ class PlanBoard {
 			<div class="pt-slot-line pt-slot-head">
 				${frappe.utils.icon(TYPE_ICONS[s.slot_type] || "circle", "xs")}
 				<b>${s.start}–${s.end}</b>
-				${["Booked", "Completed"].includes(s.status) ? frappe.utils.icon("check", "xs") : ""}
 				${seats}
+				<span class="pt-status-icon" title="${STATUS_LABELS[s.status] || s.status}">${frappe.utils.icon((STATUS_INFO[s.status] || ["circle"])[0], "xs")}</span>
 			</div>
 			<div class="pt-slot-people">${
 				people.length
