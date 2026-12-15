@@ -3,7 +3,7 @@
 
 const API = "riding_school.riding_school.api.planning.";
 const SNAP = 15;
-const LANE_HEIGHT = 46;
+const LANE_HEIGHT = 70;
 const STATUS_LABELS = {
 	Open: "Offen",
 	Planned: "Geplant",
@@ -13,6 +13,9 @@ const STATUS_LABELS = {
 };
 const TYPE_ICONS = { Einzelstunde: "user", Gruppenstunde: "users", Event: "star" };
 const SKILL_LEVELS = ["", "Beginner", "Intermediate", "Advanced", "Competition"];
+const SKILL_LABELS = { Beginner: "Anfänger", Intermediate: "Fortgeschritten", Advanced: "Erfahren", Competition: "Turnier" };
+const HORSE_STATUS = { Active: "verfügbar", Sick: "krank", Vacation: "Urlaub" };
+const TYPE_SHORT = { Einzelstunde: "Einzel", Gruppenstunde: "Gruppe", Event: "Event" };
 const FALLBACK_COLORS = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#b07aa1", "#76b7b2", "#edc948", "#9c755f"];
 const WEEKDAY_NAMES = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 
@@ -242,8 +245,9 @@ class PlanBoard {
 		const hours = (this.day_to - this.day_from) / 60;
 		const name_width = window.innerWidth < 768 ? 96 : 170;
 		const available = this.$scroll.width() - name_width - 2;
-		const fit = available / (days.length * hours);
-		const min = this.view === "day" ? 40 : 18;
+		// Woche: ein Tag füllt gut drei Viertel der Breite, der nächste ist angeschnitten (scrollen)
+		const fit = this.view === "day" ? available / hours : (available * 0.82) / hours;
+		const min = 40;
 		const pph = Math.max(this.px_per_hour || fit, min);
 		this.pph = pph;
 		const day_width = Math.floor(pph * hours);
@@ -280,6 +284,15 @@ class PlanBoard {
 		}
 		grid.innerHTML = html;
 		this.render_side();
+		this.scroll_to_today(days, day_width);
+	}
+
+	// beim ersten Anzeigen einer Woche zum heutigen (sonst ersten) Tag scrollen
+	scroll_to_today(days, day_width) {
+		if (this.view !== "week" || this.scrolled_week === this.data.week_start) return;
+		this.scrolled_week = this.data.week_start;
+		const i = days.findIndex((d) => d.date === frappe.datetime.get_today());
+		this.$scroll[0].scrollLeft = Math.max(i, 0) * day_width;
 	}
 
 	render_title(days) {
@@ -382,20 +395,26 @@ class PlanBoard {
 			.filter(Boolean)
 			.join("\n");
 		const fixed = s.status === "Completed" || !this.data.can_write;
-		return `<div class="pt-slot pt-status-${s.status} ${fixed ? "pt-fixed" : ""} ${width < 46 ? "pt-narrow" : ""}"
+		const group = (s.max_participants || 1) > 1;
+		const seats = group ? `<span class="pt-seats">${s.max_participants - free}/${s.max_participants}</span>` : "";
+		return `<div class="pt-slot pt-status-${s.status} ${fixed ? "pt-fixed" : ""} ${width < 60 ? "pt-narrow" : ""}"
 				data-name="${s.name}" title="${frappe.utils.escape_html(tooltip)}"
 				style="left:${left}px;width:${width}px;top:${lane * LANE_HEIGHT + 4}px;--pt-color:${color}">
-			<div class="pt-slot-line">
+			<div class="pt-slot-line pt-slot-head">
 				${frappe.utils.icon(TYPE_ICONS[s.slot_type] || "circle", "xs")}
-				<b>${s.start}</b>
+				<b>${s.start}–${s.end}</b>
 				${["Booked", "Completed"].includes(s.status) ? frappe.utils.icon("check", "xs") : ""}
-				${facility ? `<span class="pt-tag">${frappe.utils.escape_html(facility)}</span>` : ""}
+				${seats}
 			</div>
-			<div class="pt-slot-line pt-slot-people">${
+			<div class="pt-slot-people">${
 				people.length
-					? frappe.utils.escape_html(people.join(", "))
+					? people.map((p) => `<div>${frappe.utils.escape_html(p)}</div>`).join("")
 					: `<span class="pt-free">${free > 0 ? "frei" : ""}</span>`
 			}</div>
+			<div class="pt-slot-line pt-slot-foot">
+				${facility ? `<span class="pt-tag">${frappe.utils.icon("fence", "xs")} ${frappe.utils.escape_html(facility)}</span>` : ""}
+				<span class="pt-slot-meta">${[TYPE_SHORT[s.slot_type], SKILL_LABELS[s.skill_level]].filter(Boolean).join(" · ")}</span>
+			</div>
 			${fixed ? "" : `<div class="pt-resize"></div>`}
 		</div>`;
 	}
@@ -431,8 +450,7 @@ class PlanBoard {
 		if (tab === "new") {
 			chips = ["Einzelstunde", "Gruppenstunde", "Event"]
 				.map(
-					(t) => `<div class="pt-chip pt-chip-new" data-kind="new" data-value="${t}">
-						${frappe.utils.icon(TYPE_ICONS[t], "sm")} ${t}</div>`
+					(t) => chip("new", t, TYPE_ICONS[t], t, "", "pt-chip-new")
 				)
 				.join("");
 			chips += `<p class="pt-side-hint">In eine Reitlehrer-Zeile zur gewünschten Uhrzeit ziehen.</p>`;
@@ -440,27 +458,22 @@ class PlanBoard {
 			chips = this.data.riders
 				.filter((r) => match(r.full_name))
 				.map(
-					(r) => `<div class="pt-chip" data-kind="rider" data-value="${r.name}">
-						${frappe.utils.icon("user", "sm")} ${frappe.utils.escape_html(r.full_name)}
-						${r.skill_level ? `<span class="pt-chip-sub">${r.skill_level}</span>` : ""}</div>`
+					(r) => chip("rider", r.name, "user", r.full_name, SKILL_LABELS[r.skill_level] || r.skill_level)
 				)
 				.join("");
 		} else if (tab === "horses") {
 			chips = this.data.horses
 				.filter((h) => match(h.horse_name))
 				.map(
-					(h) => `<div class="pt-chip ${h.status !== "Active" ? "pt-chip-off" : ""}" data-kind="horse" data-value="${h.name}">
-						${frappe.utils.icon("chess-knight", "sm")} ${frappe.utils.escape_html(h.horse_name)}
-						${h.status !== "Active" ? `<span class="pt-chip-sub">${h.status}</span>` : ""}</div>`
+					(h) =>
+						chip("horse", h.name, "chess-knight", h.horse_name, HORSE_STATUS[h.status] || h.status, h.status !== "Active" ? "pt-chip-off" : "")
 				)
 				.join("");
 		} else {
 			chips = this.data.facilities
 				.filter((f) => match(f.facility_name))
 				.map(
-					(f) => `<div class="pt-chip" data-kind="facility" data-value="${f.name}">
-						${frappe.utils.icon("fence", "sm")} ${frappe.utils.escape_html(f.facility_name)}
-						${f.facility_type ? `<span class="pt-chip-sub">${f.facility_type}</span>` : ""}</div>`
+					(f) => chip("facility", f.name, "fence", f.facility_name, f.facility_type)
 				)
 				.join("");
 		}
@@ -916,6 +929,15 @@ class PlanBoard {
 }
 
 // ---------------------------------------------------------------- Hilfsfunktionen
+
+// Eintrag der Leiste: Symbol, Name links, Zusatz (Niveau, Status, Art) rechts
+function chip(kind, value, icon, label, sub, extra_class = "") {
+	return `<div class="pt-chip ${extra_class}" data-kind="${kind}" data-value="${frappe.utils.escape_html(value)}">
+		${frappe.utils.icon(icon, "sm")}
+		<span class="pt-chip-name">${frappe.utils.escape_html(label || value)}</span>
+		<span class="pt-chip-sub">${frappe.utils.escape_html(sub || "")}</span>
+	</div>`;
+}
 
 function to_min(hhmm) {
 	const [h, m] = String(hhmm).split(":");

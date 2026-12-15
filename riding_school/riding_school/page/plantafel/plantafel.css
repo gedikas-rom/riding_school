@@ -157,15 +157,17 @@
 .pt-slot {
 	--pt-color: var(--gray-500);
 	position: absolute;
-	height: 42px;
-	padding: 3px 6px 3px 7px;
+	height: 64px;
+	display: flex;
+	flex-direction: column;
+	padding: 4px 7px 3px 8px;
 	border-radius: 6px;
 	border: 1px solid color-mix(in srgb, var(--pt-color) 55%, transparent);
 	border-left: 4px solid var(--pt-color);
 	background: color-mix(in srgb, var(--pt-color) 20%, var(--card-bg));
 	color: var(--text-color);
-	font-size: 11px;
-	line-height: 1.35;
+	font-size: 12px;
+	line-height: 1.3;
 	overflow: hidden;
 	cursor: grab;
 	touch-action: none;
@@ -189,14 +191,38 @@
 	flex: 0 0 auto;
 }
 .pt-slot-people {
-	display: block;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+	font-size: 11px;
+}
+.pt-slot-people > div {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.pt-slot-foot {
+	font-size: 10px;
 	color: var(--text-muted);
+}
+.pt-slot-meta {
+	margin-left: auto;
+	white-space: nowrap;
+}
+.pt-seats {
+	margin-left: auto;
+	font-size: 10px;
+	padding: 0 4px;
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--pt-color) 30%, transparent);
 }
 .pt-free {
 	font-style: italic;
 }
 .pt-tag {
-	margin-left: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
 	padding: 0 4px;
 	border-radius: 4px;
 	background: color-mix(in srgb, var(--pt-color) 25%, transparent);
@@ -208,8 +234,8 @@
 	padding: 3px 2px 3px 4px;
 }
 .pt-narrow .icon,
-.pt-narrow .pt-tag,
-.pt-narrow .pt-slot-people {
+.pt-narrow .pt-slot-foot,
+.pt-narrow .pt-seats {
 	display: none;
 }
 
@@ -309,7 +335,7 @@ body.pt-dragging * {
 /* Leiste */
 .pt-side {
 	display: none;
-	flex: 0 0 230px;
+	flex: 0 0 250px;
 	position: sticky;
 	top: calc(var(--navbar-height, 48px) + 12px);
 	max-height: calc(100vh - 140px);
@@ -337,9 +363,10 @@ body.pt-dragging * {
 	gap: 6px;
 }
 .pt-chip {
-	display: flex;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
 	align-items: center;
-	gap: 6px;
+	gap: 8px;
 	padding: 6px 8px;
 	border: 1px solid var(--pt-line);
 	border-radius: 6px;
@@ -357,10 +384,16 @@ body.pt-dragging * {
 .pt-chip-off {
 	opacity: 0.6;
 }
+.pt-chip-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
 .pt-chip-sub {
-	margin-left: auto;
+	justify-self: end;
 	font-size: var(--text-xs);
 	color: var(--text-muted);
+	white-space: nowrap;
 }
 .pt-chip.pt-ghost {
 	width: auto !important;
@@ -439,8 +472,8 @@ body.pt-dragging * {
 		flex-basis: auto;
 	}
 	.pt-chips {
-		flex-direction: row;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 	}
 	.pt-legend-hint {
 		display: none;
