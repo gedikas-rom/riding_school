@@ -2,6 +2,12 @@ import frappe
 from frappe import _
 
 
+def booked_count(slot_name):
+    """Belegte Plätze: Teilnehmer mit Reitschüler. Zeilen nur mit Pferd (auf der Plantafel
+    vorgeplant) zählen nicht, sie werden bei der Buchung aufgefüllt."""
+    return frappe.db.count("RS Slot Participant", {"parent": slot_name, "rider": ["is", "set"]})
+
+
 @frappe.whitelist()
 def get_available_slots(start, end):
     """Gibt verfügbare Slots für den eingeloggten Reitschüler zurück"""
@@ -58,7 +64,7 @@ def get_available_slots(start, end):
 
         # Teilnehmer-Count für Gruppenslots
         max_p = frappe.db.get_value("RS Lesson Slot", slot.name, "max_participants") or 1
-        current_p = frappe.db.count("RS Slot Participant", {"parent": slot.name})
+        current_p = booked_count(slot.name)
         is_full = current_p >= max_p
 
         # Nur Released anzeigen (außer eigene Buchungen und abgeschlossene)
@@ -155,7 +161,7 @@ def book_slot(slot_name, billing_type="Single", time_card=None):
 
     # Platz verfügbar?
     max_p = slot.max_participants or 1
-    current_p = frappe.db.count("RS Slot Participant", {"parent": slot_name})
+    current_p = booked_count(slot_name)
     if current_p >= max_p:
         return {"success": False, "error": "Dieser Slot ist bereits voll belegt"}
 
@@ -204,13 +210,23 @@ def book_slot(slot_name, billing_type="Single", time_card=None):
         assigned_horse = horse.name
         break
 
-    # Reitschüler als Teilnehmer eintragen
+    # Reitschüler eintragen: zuerst in eine vorgeplante Zeile ohne Reitschüler (deren Pferd gilt),
+    # sonst als neue Zeile mit dem gefundenen Pferd
     slot.reload()
-    slot.append("participants", {
-        "rider": rider,
-        "horse": assigned_horse,
-        "confirmed": 1
-    })
+    free_row = next((p for p in slot.participants if not p.rider), None)
+    if free_row:
+        free_row.rider = rider
+        free_row.confirmed = 1
+        if free_row.horse:
+            assigned_horse = free_row.horse
+        else:
+            free_row.horse = assigned_horse
+    else:
+        slot.append("participants", {
+            "rider": rider,
+            "horse": assigned_horse,
+            "confirmed": 1
+        })
 
     # Slot-Status anpassen
     new_count = current_p + 1
@@ -301,6 +317,12 @@ def cancel_booking(booking_name):
     # Buchung stornieren
     booking.status = "Cancelled"
     booking.save(ignore_permissions=True)
+
+    # Reitschüler aus der Stunde austragen; ein Pferd bleibt für die nächste Buchung eingeplant
+    for p in slot.participants:
+        if p.rider == rider:
+            p.rider = None
+            p.confirmed = 0
 
     # Slot zurück auf Released
     slot.status = "Released"

@@ -796,23 +796,35 @@ class PlanBoard {
 				this.data.horses
 					.map((h) => `<option value="${h.name}" ${h.name === selected ? "selected" : ""}>${frappe.utils.escape_html(h.horse_name)}</option>`)
 					.join("");
+			const rider_options = (slot) =>
+				this.data.riders
+					.filter((r) => !slot.participants.some((p) => p.rider === r.name))
+					.map((r) => `<option value="${r.name}">${frappe.utils.escape_html(r.full_name)}</option>`)
+					.join("");
 			const rows = current.participants
 				.map(
 					(p) => `<div class="pt-part-row" data-row="${p.row}">
 						<span class="pt-part-icon">${frappe.utils.icon("user", "sm")}</span>
-						<span class="pt-part-name">${frappe.utils.escape_html(this.riders[p.rider]?.full_name || p.rider || "–")}</span>
+						${
+							p.rider || !editable
+								? `<span class="pt-part-name">${frappe.utils.escape_html(this.riders[p.rider]?.full_name || p.rider || "– noch kein Reitschüler –")}</span>`
+								: `<select class="form-control input-xs pt-part-rider"><option value="">Reitschüler wählen…</option>${rider_options(current)}</select>`
+						}
 						<select class="form-control input-xs pt-part-horse" ${editable ? "" : "disabled"}>${horse_options(p.horse)}</select>
 						${editable ? `<button class="btn btn-xs btn-default pt-part-remove" title="Entfernen">${frappe.utils.icon("x", "xs")}</button>` : "<span></span>"}
 					</div>`
 				)
 				.join("");
-			const add = editable
+			// weitere Zeile nur, wenn noch Platz ist und keine Zeile ohne Reitschüler offen ist
+			const riders = current.participants.filter((p) => p.rider).length;
+			const can_add =
+				editable &&
+				riders < (current.max_participants || 1) &&
+				!current.participants.some((p) => !p.rider);
+			const add = can_add
 				? `<div class="pt-part-add">
 						<span class="pt-part-icon">${frappe.utils.icon("user-plus", "sm")}</span>
-						<select class="form-control input-xs pt-part-new"><option value="">Reitschüler hinzufügen…</option>${this.data.riders
-							.filter((r) => !current.participants.some((p) => p.rider === r.name))
-							.map((r) => `<option value="${r.name}">${frappe.utils.escape_html(r.full_name)}</option>`)
-							.join("")}</select></div>`
+						<select class="form-control input-xs pt-part-new"><option value="">Reitschüler hinzufügen…</option>${rider_options(current)}</select></div>`
 				: "";
 			d.fields_dict.participants_html.$wrapper.html(rows + add || `<p class="text-muted">Keine Teilnehmer.</p>`);
 		};
@@ -825,6 +837,12 @@ class PlanBoard {
 				const row = $(e.target).closest(".pt-part-row").data("row");
 				const p = this.slot(s.name).participants.find((x) => x.row === row);
 				this.call("update_participant", { slot: s.name, row, rider: p.rider, horse: e.target.value }).then(after, render_participants);
+			})
+			.on("change", ".pt-part-rider", (e) => {
+				const row = $(e.target).closest(".pt-part-row").data("row");
+				const p = this.slot(s.name).participants.find((x) => x.row === row);
+				if (e.target.value)
+					this.call("update_participant", { slot: s.name, row, rider: e.target.value, horse: p.horse }).then(after, render_participants);
 			})
 			.on("click", ".pt-part-remove", (e) => {
 				const row = $(e.target).closest(".pt-part-row").data("row");

@@ -202,14 +202,20 @@ def add_participant(slot: str, rider: str | None = None, horse: str | None = Non
 	doc.check_permission("write")
 
 	row = None
-	if horse and not rider:
+	if rider and not horse:
+		# Reitschüler in eine vorgeplante Zeile nur mit Pferd setzen
+		row = next((p for p in doc.participants if not p.rider), None)
+		if row:
+			row.rider = rider
+	elif horse and not rider:
 		if cint(doc.max_participants) <= 1 and doc.participants:
 			# Einzelstunde: neues Pferd ersetzt das bisherige
 			row = doc.participants[0]
 		else:
 			row = next((p for p in doc.participants if p.rider and not p.horse), None)
 	if row:
-		row.horse = horse
+		if horse:
+			row.horse = horse
 	else:
 		doc.append("participants", {"rider": rider, "horse": horse})
 	doc.save()
