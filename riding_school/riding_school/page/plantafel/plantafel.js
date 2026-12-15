@@ -93,7 +93,7 @@ class PlanBoard {
 					<div class="pt-legend-row">
 						<span class="pt-legend-title">Farbe</span>
 						<span class="pt-legend-item">= Reitlehrer</span>
-						<span class="pt-legend-title">Symbol oben rechts</span>
+						<span class="pt-legend-title">Symbol unten links</span>
 						${Object.entries(STATUS_INFO)
 							.map(
 								([s, [icon, text]]) => `<span class="pt-legend-item" title="${text}">
@@ -424,7 +424,6 @@ class PlanBoard {
 				${frappe.utils.icon(TYPE_ICONS[s.slot_type] || "circle", "xs")}
 				<b>${s.start}–${s.end}</b>
 				${seats}
-				<span class="pt-status-icon" title="${STATUS_LABELS[s.status] || s.status}">${frappe.utils.icon((STATUS_INFO[s.status] || ["circle"])[0], "xs")}</span>
 			</div>
 			<div class="pt-slot-people">${
 				people.length
@@ -432,6 +431,7 @@ class PlanBoard {
 					: `<span class="pt-free">${free > 0 ? "frei" : ""}</span>`
 			}</div>
 			<div class="pt-slot-line pt-slot-foot">
+				<span class="pt-status-icon" title="${STATUS_LABELS[s.status] || s.status}">${frappe.utils.icon((STATUS_INFO[s.status] || ["circle"])[0], "xs")}</span>
 				${facility ? `<span class="pt-tag">${frappe.utils.icon("fence", "xs")} ${frappe.utils.escape_html(facility)}</span>` : ""}
 				<span class="pt-slot-meta">${SKILL_LABELS[s.skill_level] || ""}</span>
 			</div>

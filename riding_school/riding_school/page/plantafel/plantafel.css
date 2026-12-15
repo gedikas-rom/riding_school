@@ -217,12 +217,12 @@
 	white-space: nowrap;
 }
 .pt-status-icon {
-	margin-left: auto;
 	display: inline-flex;
-	opacity: 0.8;
+	flex: 0 0 auto;
+	color: var(--text-color);
 }
-.pt-seats + .pt-status-icon {
-	margin-left: 0;
+.pt-status-icon .icon {
+	margin: 0;
 }
 .pt-seats {
 	margin-left: auto;
@@ -248,10 +248,15 @@
 .pt-narrow {
 	padding: 3px 2px 3px 4px;
 }
-.pt-narrow .icon,
-.pt-narrow .pt-slot-foot,
+/* schmale Karte: nur Uhrzeit und Status-Symbol */
+.pt-narrow .pt-slot-head .icon,
+.pt-narrow .pt-tag,
+.pt-narrow .pt-slot-meta,
 .pt-narrow .pt-seats {
 	display: none;
+}
+.pt-narrow .pt-status-icon {
+	display: inline-flex;
 }
 
 /* Status */
