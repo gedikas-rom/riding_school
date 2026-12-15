@@ -1,0 +1,13 @@
+{
+  "doctype": "Page",
+  "module": "Riding School",
+  "name": "plantafel",
+  "page_name": "plantafel",
+  "title": "Plantafel",
+  "standard": "Yes",
+  "roles": [
+    {"role": "Riding School Backoffice"},
+    {"role": "Riding School Instructor"},
+    {"role": "System Manager"}
+  ]
+}
