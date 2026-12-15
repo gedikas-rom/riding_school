@@ -9,7 +9,9 @@
   "late_cancellation_fee",
   "sb_booking",
   "max_advance_booking_days",
-  "max_bookings_per_week"
+  "max_bookings_per_week",
+  "sb_planning",
+  "copy_participants_default"
  ],
  "fields": [
   {
@@ -48,12 +50,24 @@
    "fieldname": "max_bookings_per_week",
    "fieldtype": "Int",
    "label": "Max. Buchungen pro Woche pro Reitsch\u00fcler"
+  },
+  {
+   "fieldname": "sb_planning",
+   "fieldtype": "Section Break",
+   "label": "Plantafel"
+  },
+  {
+   "default": "1",
+   "description": "Vorgabe im Dialog \u201eWoche \u00fcbernehmen\u201c; dort pro Vorgang \u00e4nderbar.",
+   "fieldname": "copy_participants_default",
+   "fieldtype": "Check",
+   "label": "Beim \u00dcbernehmen einer Woche Reitsch\u00fcler und Pferde mitkopieren"
   }
  ],
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-02 13:26:41.684578",
+ "modified": "2026-12-15 21:39:57.066163",
  "modified_by": "Administrator",
  "module": "Riding School",
  "name": "RS Settings",
