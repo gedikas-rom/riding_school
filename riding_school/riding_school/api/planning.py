@@ -193,8 +193,9 @@ def delete_slot(name: str) -> dict:
 
 @frappe.whitelist()
 def add_participant(slot: str, rider: str | None = None, horse: str | None = None) -> dict:
-	"""Reitschüler und/oder Pferd hinzufügen. Ein Pferd allein geht an den ersten Teilnehmer ohne
-	Pferd; gibt es keinen, entsteht eine Zeile nur mit Pferd."""
+	"""Reitschüler und/oder Pferd hinzufügen. Ein Pferd allein ersetzt in einer Einzelstunde das
+	bisherige Pferd, sonst geht es an den ersten Teilnehmer ohne Pferd; gibt es keinen, entsteht
+	eine Zeile nur mit Pferd."""
 	if not rider and not horse:
 		frappe.throw(_("Bitte Reitschüler oder Pferd angeben."))
 	doc = frappe.get_doc(SLOT, slot)
@@ -202,7 +203,11 @@ def add_participant(slot: str, rider: str | None = None, horse: str | None = Non
 
 	row = None
 	if horse and not rider:
-		row = next((p for p in doc.participants if p.rider and not p.horse), None)
+		if cint(doc.max_participants) <= 1 and doc.participants:
+			# Einzelstunde: neues Pferd ersetzt das bisherige
+			row = doc.participants[0]
+		else:
+			row = next((p for p in doc.participants if p.rider and not p.horse), None)
 	if row:
 		row.horse = horse
 	else:

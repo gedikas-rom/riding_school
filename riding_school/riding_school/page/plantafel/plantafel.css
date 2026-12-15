@@ -182,13 +182,20 @@
 .pt-slot-line {
 	display: flex;
 	align-items: center;
-	gap: 3px;
+	justify-content: flex-start;
+	text-align: left;
+	gap: 4px;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 .pt-slot-line .icon {
 	flex: 0 0 auto;
+	margin: 0;
+	vertical-align: middle;
+}
+.pt-slot-head b {
+	font-weight: 600;
 }
 .pt-slot-people {
 	flex: 1;
@@ -441,20 +448,39 @@ body.pt-dragging * {
 }
 .pt-part-row,
 .pt-part-add {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr) minmax(140px, 220px) 30px;
+	align-items: center;
+	column-gap: 10px;
+	padding: 4px 0;
+	border-bottom: 1px solid var(--border-color);
+}
+.pt-part-add {
+	grid-template-columns: 20px minmax(0, 1fr);
+	border-bottom: none;
+}
+.pt-part-icon {
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	margin-bottom: 6px;
+	justify-content: center;
+}
+.pt-part-icon .icon {
+	margin: 0;
 }
 .pt-part-name {
-	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.pt-part-row select,
+.pt-part-add select {
+	margin: 0;
+}
+.pt-part-remove {
 	display: flex;
 	align-items: center;
-	gap: 6px;
-}
-.pt-part-horse,
-.pt-part-new {
-	max-width: 220px;
+	justify-content: center;
+	padding: 2px;
 }
 
 /* Tablet / Handy */

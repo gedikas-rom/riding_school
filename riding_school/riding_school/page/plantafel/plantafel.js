@@ -15,7 +15,6 @@ const TYPE_ICONS = { Einzelstunde: "user", Gruppenstunde: "users", Event: "star"
 const SKILL_LEVELS = ["", "Beginner", "Intermediate", "Advanced", "Competition"];
 const SKILL_LABELS = { Beginner: "Anfänger", Intermediate: "Fortgeschritten", Advanced: "Erfahren", Competition: "Turnier" };
 const HORSE_STATUS = { Active: "verfügbar", Sick: "krank", Vacation: "Urlaub" };
-const TYPE_SHORT = { Einzelstunde: "Einzel", Gruppenstunde: "Gruppe", Event: "Event" };
 const FALLBACK_COLORS = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#b07aa1", "#76b7b2", "#edc948", "#9c755f"];
 const WEEKDAY_NAMES = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 
@@ -413,7 +412,7 @@ class PlanBoard {
 			}</div>
 			<div class="pt-slot-line pt-slot-foot">
 				${facility ? `<span class="pt-tag">${frappe.utils.icon("fence", "xs")} ${frappe.utils.escape_html(facility)}</span>` : ""}
-				<span class="pt-slot-meta">${[TYPE_SHORT[s.slot_type], SKILL_LABELS[s.skill_level]].filter(Boolean).join(" · ")}</span>
+				<span class="pt-slot-meta">${SKILL_LABELS[s.skill_level] || ""}</span>
 			</div>
 			${fixed ? "" : `<div class="pt-resize"></div>`}
 		</div>`;
@@ -714,6 +713,7 @@ class PlanBoard {
 	chip_problem(drag, slot) {
 		if (drag.kind === "horse") {
 			if (slot.participants.some((p) => p.horse === drag.value)) return "Pferd ist schon in dieser Stunde";
+			// Einzelstunde: das neue Pferd ersetzt ein vorhandenes, nur Überschneidungen anderswo zählen
 			return this.conflict({ ...slot, instructor: null, participants: [{ horse: drag.value }] }, slot.name);
 		}
 		if (drag.kind === "rider") {
@@ -742,8 +742,8 @@ class PlanBoard {
 				{ fieldtype: "Link", fieldname: "instructor", label: "Reitlehrer", options: "RS Instructor", default: s.instructor },
 				{ fieldtype: "Date", fieldname: "slot_date", label: "Datum", default: s.date, reqd: 1 },
 				{ fieldtype: "Column Break" },
-				{ fieldtype: "Time", fieldname: "start_time", label: "Von", default: s.start, reqd: 1 },
-				{ fieldtype: "Time", fieldname: "end_time", label: "Bis", default: s.end, reqd: 1 },
+				{ fieldtype: "Time", fieldname: "start_time", label: "Von", default: `${s.start}:00`, reqd: 1 },
+				{ fieldtype: "Time", fieldname: "end_time", label: "Bis", default: `${s.end}:00`, reqd: 1 },
 				{ fieldtype: "Column Break" },
 				{ fieldtype: "Select", fieldname: "slot_type", label: "Art", options: "Einzelstunde\nGruppenstunde\nEvent", default: s.slot_type },
 				{ fieldtype: "Int", fieldname: "max_participants", label: "Max. Teilnehmer", default: s.max_participants },
@@ -799,14 +799,16 @@ class PlanBoard {
 			const rows = current.participants
 				.map(
 					(p) => `<div class="pt-part-row" data-row="${p.row}">
-						<span class="pt-part-name">${frappe.utils.icon("user", "sm")} ${frappe.utils.escape_html(this.riders[p.rider]?.full_name || p.rider || "–")}</span>
+						<span class="pt-part-icon">${frappe.utils.icon("user", "sm")}</span>
+						<span class="pt-part-name">${frappe.utils.escape_html(this.riders[p.rider]?.full_name || p.rider || "–")}</span>
 						<select class="form-control input-xs pt-part-horse" ${editable ? "" : "disabled"}>${horse_options(p.horse)}</select>
-						${editable ? `<button class="btn btn-xs btn-default pt-part-remove" title="Entfernen">${frappe.utils.icon("x", "xs")}</button>` : ""}
+						${editable ? `<button class="btn btn-xs btn-default pt-part-remove" title="Entfernen">${frappe.utils.icon("x", "xs")}</button>` : "<span></span>"}
 					</div>`
 				)
 				.join("");
 			const add = editable
 				? `<div class="pt-part-add">
+						<span class="pt-part-icon">${frappe.utils.icon("user-plus", "sm")}</span>
 						<select class="form-control input-xs pt-part-new"><option value="">Reitschüler hinzufügen…</option>${this.data.riders
 							.filter((r) => !current.participants.some((p) => p.rider === r.name))
 							.map((r) => `<option value="${r.name}">${frappe.utils.escape_html(r.full_name)}</option>`)
