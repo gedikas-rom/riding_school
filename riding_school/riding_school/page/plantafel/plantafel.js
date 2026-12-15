@@ -95,6 +95,7 @@ class PlanBoard {
 						<span class="pt-legend-item">= Reitlehrer</span>
 						<span class="pt-legend-title">Symbol unten links</span>
 						${Object.entries(STATUS_INFO)
+							.filter(([s]) => s !== "Open") // „Offen“ entsteht nur noch bei alten Stunden
 							.map(
 								([s, [icon, text]]) => `<span class="pt-legend-item" title="${text}">
 									<span class="pt-legend-icon">${frappe.utils.icon(icon, "sm")}</span>
