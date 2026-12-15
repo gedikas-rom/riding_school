@@ -32,8 +32,8 @@ SLOT_FIELDS = [
 # Felder, die die Tafel an einem Slot ändern darf (Status nur über set_slot_status)
 EDITABLE = {"slot_date", "start_time", "end_time", "instructor", "facility", "slot_type", "skill_level", "max_participants"}
 DEFAULT_MAX_PARTICIPANTS = {"Einzelstunde": 1, "Gruppenstunde": 4, "Event": 10}
-DELETABLE_STATUS = {"Open", "Planned"}
-RELEASABLE_STATUS = ("Open", "Planned")
+DELETABLE_STATUS = {"Planned"}
+RELEASABLE_STATUS = ("Planned",)
 
 
 # ---------------------------------------------------------------- Laden
@@ -181,7 +181,7 @@ def delete_slot(name: str) -> dict:
 	"""Nur noch nicht freigegebene Slots; freigegebene oder gebuchte werden storniert."""
 	doc = frappe.get_doc(SLOT, name)
 	if doc.status not in DELETABLE_STATUS:
-		frappe.throw(_("Nur Stunden im Status „Open“ oder „Planned“ können gelöscht werden. Bitte stornieren."))
+		frappe.throw(_("Nur geplante, noch nicht freigegebene Stunden können gelöscht werden. Bitte stornieren."))
 	week = week_monday(doc.slot_date)
 	frappe.delete_doc(SLOT, name)
 	notify(week)
@@ -282,7 +282,7 @@ def copy_week(source_week_start: str, target_week_start: str, with_participants:
 
 @frappe.whitelist()
 def release_week(week_start: str) -> dict:
-	"""Alle offenen und geplanten Slots der Woche freigeben, damit Reitschüler sie buchen können."""
+	"""Alle geplanten Slots der Woche freigeben, damit Reitschüler sie buchen können."""
 	monday = week_monday(week_start)
 	names = frappe.get_list(
 		SLOT,

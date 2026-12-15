@@ -19,7 +19,6 @@ def get_calendar_events(start, end, field_map, filters=None, doctype="RS Lesson 
     instructor_names = dict(frappe.get_all("RS Instructor", fields=["name", "full_name"], as_list=True))
 
     STATUS_COLORS = {
-        "Open": "#f5a623",
         "Planned": "#aed6f1",
         "Released": "#2e86c1",
         "Booked": "#a9dfbf",
@@ -52,9 +51,8 @@ def get_calendar_events(start, end, field_map, filters=None, doctype="RS Lesson 
 def set_slot_status(slot_name, status):
     """Setzt den Status eines Slots"""
     allowed_transitions = {
-        'Open': ['Planned', 'Cancelled'],
-        'Planned': ['Open', 'Released', 'Cancelled'],
-        'Released': ['Planned', 'Open', 'Booked', 'Completed', 'Cancelled'],
+        'Planned': ['Released', 'Cancelled'],
+        'Released': ['Planned', 'Booked', 'Completed', 'Cancelled'],
         'Booked': ['Completed', 'Cancelled'],
     }
 

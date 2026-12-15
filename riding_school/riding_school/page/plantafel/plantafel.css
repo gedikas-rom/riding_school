@@ -260,10 +260,6 @@
 }
 
 /* Status */
-.pt-status-Open {
-	border-style: dashed;
-	opacity: 0.8;
-}
 .pt-status-Planned {
 	border-style: dashed;
 }

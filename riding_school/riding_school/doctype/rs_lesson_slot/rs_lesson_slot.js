@@ -3,7 +3,6 @@ frappe.ui.form.on('RS Lesson Slot', {
 
         // Status-Farben
         const status_colors = {
-            'Open': 'orange',
             'Planned': 'blue',
             'Released': 'green',
             'Booked': 'purple',
@@ -18,33 +17,6 @@ frappe.ui.form.on('RS Lesson Slot', {
         }
 
         if (frm.is_new()) return;
-
-        // Open → Planned
-        if (frm.doc.status === 'Open') {
-            frm.add_custom_button(__('Einplanen'), function() {
-                let missing = [];
-                if (!frm.doc.facility) missing.push('Reitplatz');
-
-                let do_plan = function() {
-                    frappe.call({
-                        method: 'riding_school.riding_school.api.slot_generator.set_slot_status',
-                        args: { slot_name: frm.doc.name, status: 'Planned' },
-                        callback: function(r) {
-                            frm.reload_doc();
-                            frappe.show_alert({ message: __('Slot eingeplant'), indicator: 'blue' });
-                        }
-                    });
-                };
-
-                if (missing.length > 0) {
-                    let msg = __('Folgende Felder fehlen noch: <b>{0}</b><br><br>Trotzdem einplanen?',
-                        [missing.join(', ')]);
-                    frappe.confirm(msg, do_plan);
-                } else {
-                    frappe.confirm(__('Slot einplanen?'), do_plan);
-                }
-            }, __('Aktionen')).addClass('btn-primary');
-        }
 
         // Planned → Released
         if (frm.doc.status === 'Planned') {
@@ -83,40 +55,8 @@ frappe.ui.form.on('RS Lesson Slot', {
             }, __('Aktionen'));
         }
 
-        // Planned → Open
-        if (frm.doc.status === 'Planned') {
-            frm.add_custom_button(__('Zurück zu Offen'), function() {
-                frappe.confirm(__('Slot zurück auf Offen setzen?'), function() {
-                    frappe.call({
-                        method: 'riding_school.riding_school.api.slot_generator.set_slot_status',
-                        args: { slot_name: frm.doc.name, status: 'Open' },
-                        callback: function(r) {
-                            frm.reload_doc();
-                            frappe.show_alert({ message: __('Slot zurück auf Offen'), indicator: 'orange' });
-                        }
-                    });
-                });
-            }, __('Aktionen'));
-        }
-
-        // Released → Open
-        if (frm.doc.status === 'Released') {
-            frm.add_custom_button(__('Zurück zu Offen'), function() {
-                frappe.confirm(__('Slot zurück auf Offen setzen?'), function() {
-                    frappe.call({
-                        method: 'riding_school.riding_school.api.slot_generator.set_slot_status',
-                        args: { slot_name: frm.doc.name, status: 'Open' },
-                        callback: function(r) {
-                            frm.reload_doc();
-                            frappe.show_alert({ message: __('Slot zurück auf Offen'), indicator: 'orange' });
-                        }
-                    });
-                });
-            }, __('Aktionen'));
-        }
-
-        // Open/Planned/Released → Cancelled
-        if (['Open', 'Planned', 'Released'].includes(frm.doc.status)) {
+        // Planned/Released → Cancelled
+        if (['Planned', 'Released'].includes(frm.doc.status)) {
             frm.add_custom_button(__('Stornieren'), function() {
                 frappe.confirm(__('Slot wirklich stornieren?'), function() {
                     frappe.call({

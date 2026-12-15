@@ -427,7 +427,6 @@
     border-radius: 20px;
   }
 
-  .status-open { background: rgba(245,166,35,0.1); color: #d4820a; }
   .status-planned { background: rgba(174,214,241,0.3); color: #2e86c1; }
   .status-released { background: rgba(45,106,79,0.1); color: var(--success); }
   .status-booked { background: rgba(107,63,32,0.1); color: var(--earth-mid); }
@@ -1355,11 +1354,11 @@
     }
 
     const statusLabels = {
-      'Open': 'Offen', 'Planned': 'Eingeplant', 'Released': 'Freigegeben',
+      'Planned': 'Eingeplant', 'Released': 'Freigegeben',
       'Booked': 'Gebucht', 'Completed': 'Abgeschlossen', 'Cancelled': 'Storniert'
     };
     const statusClass = {
-      'Open': 'status-open', 'Planned': 'status-planned',
+      'Planned': 'status-planned',
       'Released': 'status-released', 'Booked': 'status-booked',
       'Completed': 'status-completed', 'Cancelled': 'status-cancelled'
     };
@@ -1367,7 +1366,7 @@
     let html = '';
     slots.forEach(s => {
       const canComplete = s.status === 'Booked' || (s.status === 'Released' && s.current_participants > 0);
-      const canLog = s.status !== 'Cancelled' && s.status !== 'Open' && s.current_participants > 0;
+      const canLog = s.status !== 'Cancelled' && s.current_participants > 0;
 
       html += '<div class="slot-item">' +
         '<div class="slot-item-info">' +

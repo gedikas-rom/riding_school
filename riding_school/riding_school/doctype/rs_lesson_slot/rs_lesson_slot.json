@@ -84,11 +84,11 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "Open",
+   "default": "Planned",
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Open\nPlanned\nReleased\nBooked\nCompleted\nCancelled"
+   "options": "Planned\nReleased\nBooked\nCompleted\nCancelled"
   },
   {
    "fieldname": "sb_participants",
@@ -114,7 +114,7 @@
  ],
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-02 13:26:42.632768",
+ "modified": "2026-12-15 23:06:30.040822",
  "modified_by": "Administrator",
  "module": "Riding School",
  "name": "RS Lesson Slot",

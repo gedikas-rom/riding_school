@@ -5,7 +5,6 @@ const API = "riding_school.riding_school.api.planning.";
 const SNAP = 15;
 const LANE_HEIGHT = 70;
 const STATUS_LABELS = {
-	Open: "Offen",
 	Planned: "Geplant",
 	Released: "Freigegeben",
 	Booked: "Gebucht",
@@ -13,7 +12,6 @@ const STATUS_LABELS = {
 };
 // Status: Symbol auf dem Kärtchen und Erklärung in der Legende
 const STATUS_INFO = {
-	Open: ["circle-dashed", "noch nicht eingeplant"],
 	Planned: ["clock", "eingeplant, für Reitschüler noch nicht sichtbar"],
 	Released: ["globe", "freigegeben, Reitschüler können buchen"],
 	Booked: ["check", "ausgebucht"],
@@ -95,7 +93,6 @@ class PlanBoard {
 						<span class="pt-legend-item">= Reitlehrer</span>
 						<span class="pt-legend-title">Symbol unten links</span>
 						${Object.entries(STATUS_INFO)
-							.filter(([s]) => s !== "Open") // „Offen“ entsteht nur noch bei alten Stunden
 							.map(
 								([s, [icon, text]]) => `<span class="pt-legend-item" title="${text}">
 									<span class="pt-legend-icon">${frappe.utils.icon(icon, "sm")}</span>
@@ -325,7 +322,7 @@ class PlanBoard {
 			title += ` · ${frappe.datetime.str_to_user(first.date)} – ${frappe.datetime.str_to_user(last.date)}`;
 		}
 		const count = this.data.slots.length;
-		const planned = this.data.slots.filter((s) => ["Open", "Planned"].includes(s.status)).length;
+		const planned = this.data.slots.filter((s) => s.status === "Planned").length;
 		title += ` <span class="text-muted pt-count">${count} Stunden${planned ? `, ${planned} noch nicht freigegeben` : ""}</span>`;
 		this.$root.find(".pt-title").html(title);
 	}
@@ -878,7 +875,7 @@ class PlanBoard {
 			d.hide();
 			frappe.set_route("Form", "RS Lesson Slot", s.name);
 		});
-		if (editable && ["Open", "Planned"].includes(s.status)) {
+		if (editable && s.status === "Planned") {
 			d.add_custom_action("Freigeben", () => this.release_slot(s).then(() => d.hide()));
 			d.add_custom_action(
 				"Löschen",
@@ -898,14 +895,13 @@ class PlanBoard {
 	}
 
 	release_slot(s) {
-		const step = (status) =>
-			frappe.call({
-				method: "riding_school.riding_school.api.slot_generator.set_slot_status",
-				args: { slot_name: s.name, status },
-			});
-		const chain = s.status === "Open" ? step("Planned").then(() => step("Released")) : step("Released");
 		this.last_own_change = Date.now();
-		return chain.then(() => this.load(this.data.week_start));
+		return frappe
+			.call({
+				method: "riding_school.riding_school.api.slot_generator.set_slot_status",
+				args: { slot_name: s.name, status: "Released" },
+			})
+			.then(() => this.load(this.data.week_start));
 	}
 
 	// ------------------------------------------------------------ Woche
@@ -959,7 +955,7 @@ class PlanBoard {
 	}
 
 	release_week() {
-		const open = this.data.slots.filter((s) => ["Open", "Planned"].includes(s.status)).length;
+		const open = this.data.slots.filter((s) => s.status === "Planned").length;
 		if (!open) return frappe.show_alert({ message: "Alle Stunden dieser Woche sind schon freigegeben.", indicator: "blue" });
 		frappe.confirm(`${open} Stunden dieser Woche freigeben? Danach können Reitschüler sie buchen.`, () =>
 			frappe.call({ method: API + "release_week", args: { week_start: this.data.week_start } }).then((r) => {
@@ -997,7 +993,7 @@ function fmt_hours(minutes) {
 }
 
 function status_color(status) {
-	return { Open: "orange", Planned: "blue", Released: "green", Booked: "purple", Completed: "gray" }[status] || "gray";
+	return { Planned: "blue", Released: "green", Booked: "purple", Completed: "gray" }[status] || "gray";
 }
 
 function strip_html(html) {
